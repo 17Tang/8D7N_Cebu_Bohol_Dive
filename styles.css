@@ -983,6 +983,109 @@ input[type="range"] {
   color: var(--palm);
 }
 
+/* 小費建議表 */
+.tip-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+.tip-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.tip-table th,
+.tip-table td {
+  text-align: left;
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--sand-warm);
+  vertical-align: top;
+}
+
+.tip-table th {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 700;
+  background: var(--sand-bg);
+}
+
+.tip-table td.tip-amt {
+  text-align: right;
+  font-weight: 800;
+  color: var(--ocean-deep);
+  white-space: nowrap;
+}
+
+.tip-day-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ocean-primary);
+  background: rgba(14, 116, 144, 0.1);
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.tip-note-sub {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.small-bills-box {
+  background: var(--sand-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.small-bills-box h4 {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  color: var(--ocean-deep);
+}
+
+.bills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bill-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.82rem;
+}
+
+.bill-chip strong {
+  display: block;
+  color: var(--coral);
+  font-size: 0.94rem;
+}
+
+.bill-chip span {
+  display: block;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 2px 0;
+}
+
+.bill-chip small {
+  color: var(--ink-secondary);
+  font-size: 0.76rem;
+}
+
+@media (max-width: 720px) {
+  .bills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ================= 分頁 3：交通與住宿 ================= */
 .flight-grid {
   display: grid;

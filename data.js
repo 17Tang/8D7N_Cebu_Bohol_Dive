@@ -447,12 +447,13 @@ window.TRIP_DATA = {
       },
       standard: {
         label: "標準舒適（推薦）",
-        desc: "含 Ubeco、Top of Cebu、按摩、小費與伴手禮現金",
-        perPersonPhp: 14500,
+        desc: "含 Ubeco、Top of Cebu、按摩、精算小費與伴手禮現金",
+        perPersonPhp: 15500,
         emergencyUsd: 60,
         breakdown: [
           { label: "未含餐飲（10–11 餐，含 Ubeco 等）", php: 8000 },
-          { label: "12/16 按摩＋小費＋碼頭稅＋小額門票", php: 3500 },
+          { label: "精算小費（約 PHP 2,650–2,850／人）", php: 2800 },
+          { label: "12/16 按摩、碼頭稅行李費與小額門票", php: 1700 },
           { label: "酒吧、飲料與 SM Mall 伴手禮", php: 3000 }
         ]
       },
@@ -468,6 +469,40 @@ window.TRIP_DATA = {
         ]
       }
     }
+  },
+
+  tips: {
+    summary: {
+      sharedTotalPhp: 5800,
+      sharedPerPersonPhp: 1450,
+      owTotalPhp: 2850,
+      snorkelTotalPhp: 2650,
+      groupTotalPhp: 11000
+    },
+    smallBillsGuide: [
+      { denom: "PHP 50", count: "約 16–20 張（全團）", use: "飯店房務床頭小費、行李員、碼頭搬運" },
+      { denom: "PHP 100", count: "約 40–45 張（全團）", use: "按摩師、浮潛船夫、ATV 領隊、歐斯陸／墨寶攝影、船員" },
+      { denom: "PHP 200 / 500", count: "約 10–15 張（全團）", use: "1 對 1 潛水教練、嘉華山溯溪教練、包車司機、導遊總小費" }
+    ],
+    items: [
+      { day: 1, date: "12/15", target: "Appleton 飯店行李員（2 房）", type: "shared", totalPhp: 100, owPhp: 25, snorkelPhp: 25, note: "PHP 50／房（有幫忙搬大行李才給）" },
+      { day: 2, date: "12/16", target: "宿霧包車司機（Day 1–2）", type: "shared", totalPhp: 400, owPhp: 100, snorkelPhp: 100, note: "接機＋西勞花園＋市區＋送碼頭" },
+      { day: 2, date: "12/16", target: "碼頭行李搬運＋Henann 行李員", type: "shared", totalPhp: 300, owPhp: 75, snorkelPhp: 75, note: "碼頭 porter 50／件（選用）＋飯店 50／房" },
+      { day: 2, date: "12/16", target: "Massage de Bohol 按摩師", type: "personal", totalPhp: 400, owPhp: 100, snorkelPhp: 100, note: "標準 PHP 100–200／人，直接給本人" },
+      { day: 3, date: "12/17", target: "帕米拉坎 1 對 1 潛水教練（4 位）", type: "personal", totalPhp: 800, owPhp: 200, snorkelPhp: 200, note: "PHP 200／人（4 人皆參加 DSD）" },
+      { day: 3, date: "12/17", target: "帕米拉坎包船船夫＋Henann 房務", type: "shared", totalPhp: 500, owPhp: 125, snorkelPhp: 125, note: "船夫全團 400＋床頭小費 50／房" },
+      { day: 4, date: "12/18", target: "巴里卡薩 1 對 1 教練（OW 2 人）／小船夫（浮潛 2 人）", type: "split", totalPhp: 800, owPhp: 300, snorkelPhp: 100, note: "OW 2 支氣瓶 300／人；浮潛組小船夫 100／人" },
+      { day: 4, date: "12/18", target: "納帕林礁 1 對 1 潛水教練（4 位）", type: "personal", totalPhp: 800, owPhp: 200, snorkelPhp: 200, note: "PHP 200／人（2 DSD＋2 Fun Dive）" },
+      { day: 4, date: "12/18", target: "巴里卡薩大船船夫＋Henann 房務", type: "shared", totalPhp: 500, owPhp: 125, snorkelPhp: 125, note: "船夫全團 400＋床頭小費 50／房" },
+      { day: 5, date: "12/19", target: "ATV 領隊攝影＋羅博河樂手＋房務", type: "mixed", totalPhp: 600, owPhp: 150, snorkelPhp: 150, note: "ATV 100／人＋樂手 100／團＋房務 100／團" },
+      { day: 6, date: "12/20", target: "薄荷島包車司機（Day 2–6 共 5 天）", type: "shared", totalPhp: 800, owPhp: 200, snorkelPhp: 200, note: "薄荷島全程接送，搭船前給予" },
+      { day: 6, date: "12/20", target: "碼頭搬運＋Bayfront 行李員", type: "shared", totalPhp: 300, owPhp: 75, snorkelPhp: 75, note: "碼頭 porter 50／件（選用）＋飯店 50／房" },
+      { day: 7, date: "12/21", target: "歐斯陸鯨鯊＋墨寶沙丁魚攝影導遊", type: "personal", totalPhp: 800, owPhp: 200, snorkelPhp: 200, note: "兩點各 PHP 100／人" },
+      { day: 7, date: "12/21", target: "嘉華山瀑布溯溪教練（4 位）", type: "personal", totalPhp: 1200, owPhp: 300, snorkelPhp: 300, note: "全程護送拍照最辛苦，標準 PHP 300–500／人" },
+      { day: 7, date: "12/21", target: "南宿霧 18 小時長途司機＋房務", type: "shared", totalPhp: 700, owPhp: 175, snorkelPhp: 175, note: "凌晨 3 點開到晚間 9 點（司機 600＋房務 100）" },
+      { day: 8, date: "12/22", target: "宿霧送機司機（Day 6 & 8）", type: "shared", totalPhp: 400, owPhp: 100, snorkelPhp: 100, note: "接船＋逛 Mall＋送機" },
+      { day: 8, date: "12/22", target: "主導遊 Jhonrey Mejos（8 天總小費）", type: "shared", totalPhp: 1600, owPhp: 400, snorkelPhp: 400, note: "8 天統籌＋多日親自下水免費 GoPro 攝影（服務超讚可給至 2,000）" }
+    ]
   },
 
   checklists: {

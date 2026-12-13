@@ -302,6 +302,89 @@
 
     const ratePill = document.getElementById("fxRateDisplay");
     if (ratePill) ratePill.textContent = `1 USD = ${rate.toFixed(1)} PHP`;
+
+    renderTippingGuide();
+  }
+
+  function renderTippingGuide() {
+    const tips = DATA.tips;
+    if (!tips) return;
+    const isAll = state.budgetGroup === "all";
+    const isOw = state.budgetGroup === "ow";
+
+    const totalPhp = isAll
+      ? tips.summary.groupTotalPhp
+      : isOw
+      ? tips.summary.owTotalPhp
+      : tips.summary.snorkelTotalPhp;
+    const approxUsd = Math.round(totalPhp / state.fxRate);
+    const labelPrefix = isAll ? "全團 4 人小費合計" : isOw ? "OW 深潛組每人小費" : "浮潛組每人小費";
+
+    const pill = document.getElementById("tipTotalPill");
+    if (pill) {
+      pill.textContent = `${labelPrefix} PHP ${fmt(totalPhp)}（約 USD ${approxUsd}）`;
+    }
+
+    const colTitle = isAll ? "全團建議" : "每人分攤／自付";
+    const rowsHtml = tips.items
+      .map((item) => {
+        const amt = isAll ? item.totalPhp : isOw ? item.owPhp : item.snorkelPhp;
+        const typeLabel =
+          item.type === "shared"
+            ? "4 人公費均分"
+            : item.type === "personal"
+            ? "個人直接給"
+            : item.type === "split"
+            ? "依潛水／浮潛"
+            : "個人＋公費";
+        return `
+        <tr>
+          <td><span class="tip-day-badge">D${item.day} ${item.date}</span></td>
+          <td>
+            <strong>${item.target}</strong>
+            <span class="tip-note-sub">${typeLabel}｜${item.note}</span>
+          </td>
+          <td class="tip-amt tabular-nums">PHP ${fmt(amt)}</td>
+        </tr>
+      `;
+      })
+      .join("");
+
+    const tableWrap = document.getElementById("tipTableContainer");
+    if (tableWrap) {
+      tableWrap.innerHTML = `
+        <table class="tip-table">
+          <thead>
+            <tr>
+              <th>天數</th>
+              <th>對象與給法說明</th>
+              <th style="text-align:right">${colTitle}</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+    }
+
+    const billsWrap = document.getElementById("smallBillsContainer");
+    if (billsWrap) {
+      billsWrap.innerHTML = `
+        <h4>💵 換匯時必換小鈔指南（建議請換匯所或超商先破開）</h4>
+        <div class="bills-grid">
+          ${tips.smallBillsGuide
+            .map(
+              (b) => `
+            <div class="bill-chip">
+              <strong>${b.denom}</strong>
+              <span>${b.count}</span>
+              <small>${b.use}</small>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      `;
+    }
   }
 
   function renderSpendingPresets() {
